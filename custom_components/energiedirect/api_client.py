@@ -32,6 +32,7 @@ class EnergieDirectClient:
         headers = {
             "accept": "application/json, text/plain, */*",
             "content-type": "application/json",
+            "x-request-origin": "client",
         }
 
         try:
