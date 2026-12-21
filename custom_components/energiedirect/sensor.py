@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from homeassistant.components.sensor import (
+    ENTITY_ID_FORMAT,
     RestoreSensor,
     SensorDeviceClass,
     SensorEntityDescription,
@@ -179,11 +180,13 @@ class EnergieDirectSensor(CoordinatorEntity, RestoreSensor):
         self.last_update_success = True
 
         if name not in (None, ""):
-            self.entity_id = f"{DOMAIN}.{slugify(name)}_{slugify(description.name)}"
+            self.entity_id = ENTITY_ID_FORMAT.format(
+                f"{slugify(name)}_{slugify(description.name)}"
+            )
             self._attr_unique_id = f"energiedirect.{name}_{description.key}"
             self._attr_name = f"{description.name} ({name})"
         else:
-            self.entity_id = f"{DOMAIN}.{slugify(description.name)}"
+            self.entity_id = ENTITY_ID_FORMAT.format(slugify(description.name))
             self._attr_unique_id = f"energiedirect.{description.key}"
             self._attr_name = f"{description.name}"
 
